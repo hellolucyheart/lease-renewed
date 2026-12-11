@@ -10,8 +10,10 @@ REVIEW = (
 
 
 def main() -> None:
+    # Gate: one UTF-8 line of 1..199 characters, rating first.
     assert 1 <= len(REVIEW) <= 199
-    assert "\n" not in REVIEW
+    assert "\n" not in REVIEW and REVIEW == REVIEW.strip()
+    assert REVIEW.startswith("★★★★☆ ")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(REVIEW)
